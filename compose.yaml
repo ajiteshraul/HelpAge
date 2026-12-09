@@ -1,0 +1,22 @@
+services:
+  helpage:
+    build: .
+    image: helpage-universal:3.0.0
+    container_name: helpage
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8080
+      HELPAGE_DB: /app/data/helpage.sqlite
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - helpage-data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+volumes:
+  helpage-data:

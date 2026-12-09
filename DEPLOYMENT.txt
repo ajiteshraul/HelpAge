@@ -1,0 +1,15 @@
+HELPAGE UNIVERSAL 2.0 — DEPLOYMENT
+
+LOCAL
+1. Install Node.js 22.13 or newer.
+2. Run START-HELPAGE-WINDOWS.bat (Windows) or ./START-HELPAGE-MAC-LINUX.sh (macOS/Linux).
+3. Open http://localhost:8080.
+
+SHARED MULTI-DEVICE USE
+1. Deploy this Node server to a host that supports long-running Node processes and a persistent writable disk.
+2. Configure HTTPS at the host/reverse proxy.
+3. Set NODE_ENV=production and PORT to the port provided by the host.
+4. Ensure data/helpage.sqlite persists across deployments/restarts; back it up securely.
+5. Open the same HTTPS hostname on each device and sign into the same account.
+
+Do not deploy as static-only files. Do not expose the SQLite file or server filesystem. Before public use, perform security testing, backups, monitoring and privacy review.
